@@ -1,0 +1,25 @@
+## What is v0 — and who is it for?
+
+v0 is Vercel's generative-UI tool, and it is the sharpest instrument on this site for one specific job: turning a description — or a screenshot — into clean, idiomatic React. Ask for a pricing page, a dashboard shell, a settings form, and it returns Next.js with Tailwind CSS and shadcn/ui components that look like they were written by a competent front-end engineer who read your design system. It has since grown outward toward full-stack workflows, but make no mistake about where its centre of gravity lies: the interface is the point.
+
+The natural audience is **front-end developers and product teams already living in the Next.js world**. If your hard problem is the UI — you know the data and the logic, you just want screens that look considered without spending a day on them — v0 is hard to beat. If your hard problem is everything *behind* the UI, it's the wrong end of the tool.
+
+<Callout title="How v0 fits alongside the full-app builders" tone="tip">
+v0 isn't really competing with prompt-to-app tools — it does the part they're weakest at. See [Lovable vs v0](/compare/lovable-vs-v0) for the "components vs finished app" trade-off, and [Bolt vs v0](/compare/bolt-vs-v0) if you're deciding between generating UI and generating a whole runnable project.
+</Callout>
+
+## Why the output quality is the real story
+
+Plenty of tools generate UI. What sets v0 apart is that the code is *good* — not "impressive for AI", but genuinely the kind you'd have written yourself. It uses shadcn/ui the way an experienced developer would, names things sensibly, and structures components so you can extend them rather than tear them out. That means the paste-in step, usually where AI-generated markup falls apart, mostly just works.
+
+This is also why it earns its place in serious workflows. You can hand v0 a Figma screenshot and get a faithful, editable React version; you can build out a design system's components in an afternoon; you can iterate on a layout in the chat and pull the winner straight into your repo. The output is an asset, not a demo.
+
+## What it's like in practice
+
+The loop is fast and low-commitment. You prompt, you get a rendered component with the code alongside, you refine — "make it denser", "add an empty state", "match this to a dark theme" — and each pass stays clean. Because you're working at the component level, you rarely feel locked in; you take what's good and leave the rest.
+
+The place it asks for judgement is scope. v0 is happiest producing focused pieces. Ask it to be the entire product and you'll feel the seams; keep it to the interface and let another tool (or your own code) own the data layer, and it's close to frictionless.
+
+## Where it struggles
+
+The flip side of being a brilliant UI tool is that it is a UI tool first. Full-stack support has improved, but it still trails dedicated app builders like Lovable, so for a complete product with real backend logic we'd pair v0 with something else rather than lean on it alone. It's also deeply woven into Next.js, Vercel and shadcn/ui — a joy if you already build there, a source of friction if your stack lives somewhere else. And on the lower tiers, credit limits can interrupt a long design session just as you hit your stride, so it pays to know roughly what you're building before you start burning generations.

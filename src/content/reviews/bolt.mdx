@@ -1,0 +1,29 @@
+## What is Bolt.new — and who is it for?
+
+Bolt.new is an AI builder with an unusual trick: it runs a complete Node development environment *inside your browser tab*, using StackBlitz's WebContainers technology. Nothing is installed on your machine and nothing runs on a remote server — the dev server, the package manager and your app all execute locally in the browser. You prompt it in plain language, and it scaffolds a project, installs real npm packages, boots a dev server, and shows you a live, running app you can inspect and edit.
+
+That architecture is the whole personality of the tool. Because it isn't tied to one framework, Bolt will happily build in React, Next.js, Vite, Astro, Svelte or Remix, swapping stacks on request. And because you're looking at genuine project files rather than a managed abstraction, developers can read every line, edit it directly, and take the whole thing elsewhere.
+
+So the honest answer to "who is it for" is: **people who are comfortable around code**. You don't need to be an expert, but Bolt rewards anyone who can glance at an error, understand roughly what it means, and steer. Give it that, and it's one of the fastest ways to go from an idea to something running. Hand it to a complete non-developer, and the same open-endedness that makes it powerful can leave them stranded when the model paints itself into a corner.
+
+<Callout title="If you're weighing Bolt against the alternatives" tone="tip">
+Bolt sits at the developer-freedom end of the spectrum. If you want a more guided, full-stack result on a fixed stack, read [Lovable vs Bolt](/compare/lovable-vs-bolt). If your hard problem is really the interface rather than the whole app, [Bolt vs v0](/compare/bolt-vs-v0) is the comparison to read.
+</Callout>
+
+## The standout: a real environment, not a simulation
+
+Most AI builders show you a preview. Bolt shows you a running project. That distinction matters more than it sounds. Packages install for real, the terminal is a real terminal, and when something breaks it breaks the way it would in your own editor — which means the fixes transfer to real work. You're never wondering whether the "magic preview" will behave differently once you export it, because there's nothing to export *to*: it's already a normal project.
+
+The second pillar is framework freedom. Opinionated builders get their polish by refusing to leave one stack; Bolt trades that polish for reach. If your project genuinely needs Svelte, or a specific meta-framework, or a niche package, Bolt is one of the very few AI tools that will simply do it rather than talk you out of it.
+
+## What building with Bolt actually feels like
+
+The first prompt tends to land you a running app faster than feels reasonable. From there it's a conversation: you describe the next change, Bolt edits the files, the dev server hot-reloads, you react. When your requests are clear and scoped, it's a genuinely tight loop and the output is good.
+
+The friction shows up on ambiguity and on errors. Bolt will sometimes confidently break something and then spend several attempts fixing its own mistake — and every one of those attempts costs tokens. The developers who get the most out of it are the ones who intervene early: open the file, make the one-line fix by hand, and move on rather than prompting in circles.
+
+## Where it struggles
+
+The token meter is the thing everyone remembers. Bolt sends a lot of context to the model on each step, and error-fix loops compound that quickly, so a long, messy session can burn through an allowance far faster than a disciplined one. Budgeting your prompts — small, specific edits rather than sprawling "now change everything" requests — is the single biggest lever on cost.
+
+The other gap is the backend. Unlike Lovable or Base44, Bolt doesn't hand you a database and auth layer out of the box; that flexibility is exactly why developers like it, but it means non-developers expecting a finished, data-backed product will have more assembly to do. Bolt is at its best as a fast, framework-agnostic *front end to real code* — and it's honest about being exactly that.

@@ -1,0 +1,39 @@
+## What you'll build
+
+A production-ready interface — say, a pricing section or a dashboard panel — generated as clean React with Tailwind and shadcn/ui, then pasted into a real Next.js project and wired to your own data. This is the v0 sweet spot: turning a description or a screenshot into code you'd be happy to ship.
+
+<Callout title="Who this is for" tone="tip">
+This guide assumes you're comfortable in a React/Next.js codebase. If you'd rather not touch code at all, an app builder like [Lovable](/reviews/lovable) is a better fit. For why v0 leads on UI, see the [v0 review](/reviews/v0).
+</Callout>
+
+## Step 1 — Write a precise prompt
+
+Vague prompts get vague UI. Be specific about the component, its states and its content: *"a three-tier pricing section with a highlighted middle plan, monthly/annual toggle, feature lists with checkmarks, and a muted footnote."* If you have a reference, paste a screenshot — v0 is excellent at matching an existing look.
+
+<Figure src="/v0/1.png" caption="Describe the UI you want — or paste a screenshot — in v0's prompt." />
+
+## Step 2 — Iterate on the generation
+
+Refine in small follow-ups: adjust spacing, change the emphasis, swap an icon, tighten the copy. Treat it like art-directing — you're steering toward what you actually meant, and v0 keeps the code idiomatic as it goes.
+
+Resist over-prompting cosmetic details you can tweak faster by hand once the code is in your editor.
+
+## Step 3 — Bring the code into your project
+
+Copy the generated component into your codebase. Because it's standard React + Tailwind + shadcn/ui, it drops in cleanly — install any shadcn primitives it uses, and the imports just resolve.
+
+<Figure src="/v0/2.png" caption="A generated UI in v0, ready to copy into your project." />
+
+## Step 4 — Make it real
+
+Generated UI is static by nature. Replace mock content with your data, wire the interactions to real handlers, and connect the toggle or form to your state and backend. This is the part v0 deliberately leaves to you — and it's where your project's logic lives.
+
+<Callout title="Keep it maintainable" tone="warn">
+Generated components can accumulate. Name them, fold them into your design-system patterns, and refactor shared pieces — otherwise you trade typing time now for cleanup time later.
+</Callout>
+
+## The result
+
+A polished, idiomatic UI built in minutes instead of hours, living natively in your codebase rather than trapped in a tool — the fastest path from "I need this screen" to a real, data-backed component.
+
+<AffiliateLink tool="v0">Generate your UI with v0</AffiliateLink>

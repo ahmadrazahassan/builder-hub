@@ -1,0 +1,505 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────── THE BUILD DESK ───────────────────────────────
+   Design tokens. Colours are exposed to Tailwind as utilities automatically
+   (bg-paper, text-ink, border-hairline, text-signal, …). --signal (accent) and
+   --ember (ratings only) are the sole chromatic notes; everything else is warm
+   paper + ink + hairline. Owner may swap --signal to a brand colour later.
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-paper: #fbfaf7; /* warm near-white base            */
+  --color-ink: #14110f; /* warm near-black, primary text   */
+  --color-ink-soft: #2b2723; /* layered dark surfaces (footer)  */
+  --color-muted: #6b655e; /* captions, meta                  */
+  --color-hairline: #e7e2d9; /* dividers, card borders          */
+  --color-signal: #1f5af0; /* primary accent — links, CTAs (AA on paper)    */
+  --color-signal-strong: #1a4fd0; /* accent hover / pressed                 */
+  --color-ember: #ff5c35; /* secondary — rating/score accents only          */
+  --color-mist: #f1eee7; /* subtle section fill             */
+
+  --font-sans: var(--font-sans-src), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-mono-src), ui-monospace, "SFMono-Regular", "Menlo",
+    monospace;
+  --font-display: var(--font-display-src), var(--font-sans-src), ui-sans-serif,
+    system-ui, sans-serif;
+
+  --ease-desk: cubic-bezier(0.2, 0.65, 0.2, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* Anchored headings clear the sticky header. */
+  :is(h2, h3)[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-signal) 20%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Backstop for motion — components also gate via the useReducedMotion hook. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page-width container. */
+  .shell {
+    width: 100%;
+    max-width: 75rem; /* 1200px */
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  /* Mono eyebrow / kicker label — part of the dev-tool voice. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* Mono data voice for figures/spec values with tabular numerals. */
+  .mono {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* ───────────────── Long-form MDX body styling (.prose-desk) ──────────────── */
+  .prose-desk {
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .prose-desk > * + * {
+    margin-top: 1.15em;
+  }
+  .prose-desk h2 {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 1.9rem);
+    margin-top: 2.4em;
+    margin-bottom: 0.2em;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--color-hairline);
+  }
+  .prose-desk h3 {
+    font-size: 1.25rem;
+    margin-top: 1.8em;
+    margin-bottom: 0.1em;
+  }
+  .prose-desk a {
+    color: var(--color-signal);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    font-weight: 500;
+  }
+  .prose-desk a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .prose-desk strong {
+    font-weight: 650;
+  }
+  .prose-desk ul,
+  .prose-desk ol {
+    padding-left: 1.3em;
+  }
+  .prose-desk ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose-desk ul > li {
+    position: relative;
+    padding-left: 1.3em;
+  }
+  .prose-desk ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0.1em;
+    top: 0.66em;
+    width: 0.42em;
+    height: 0.42em;
+    background: var(--color-signal);
+    border-radius: 1px;
+    transform: rotate(45deg);
+  }
+  .prose-desk ol {
+    list-style: decimal;
+  }
+  .prose-desk li + li {
+    margin-top: 0.4em;
+  }
+  .prose-desk ol li::marker {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+  }
+  .prose-desk blockquote {
+    border-left: 2px solid var(--color-signal);
+    padding-left: 1.1rem;
+    color: var(--color-muted);
+  }
+  .prose-desk code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background: var(--color-mist);
+    border: 1px solid var(--color-hairline);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+  }
+  .prose-desk pre {
+    background: var(--color-ink);
+    color: #f3efe7;
+    padding: 1rem 1.15rem;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+  }
+  .prose-desk pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+  }
+  .prose-desk hr {
+    border: 0;
+    border-top: 1px solid var(--color-hairline);
+    margin-block: 2.4em;
+  }
+  .prose-desk table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .prose-desk th,
+  .prose-desk td {
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--color-hairline);
+    vertical-align: top;
+  }
+  .prose-desk th {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .prose-desk img {
+    border-radius: 10px;
+    border: 1px solid var(--color-hairline);
+  }
+
+  /* Soft signal glow behind hero sections. */
+  .hero-aura {
+    background-image: radial-gradient(
+      55rem 26rem at 50% -6%,
+      color-mix(in oklab, var(--color-signal) 11%, transparent),
+      transparent 70%
+    );
+  }
+
+  /* Faint dot grid for subtle texture. */
+  .bg-dots {
+    background-image: radial-gradient(
+      var(--color-hairline) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  /* Centered, readable measure for standalone text blocks. */
+  .measure {
+    margin-inline: auto;
+    max-width: 42rem;
+  }
+
+  /* ───────────────────────────── Glossy buttons ─────────────────────────────
+     Shared button system: a gradient body, a bright inset top highlight (the
+     "gloss"), a soft inner bottom shade, and a drop shadow / coloured glow.
+     All CTAs route through these so the shine is consistent everywhere. */
+  .btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.7rem;
+    padding: 0.78rem 1.3rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      transform 0.2s var(--ease-desk),
+      box-shadow 0.2s var(--ease-desk),
+      filter 0.2s var(--ease-desk);
+  }
+  /* Glass top-sheen — sits above the gradient body, below the label. */
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(255, 255, 255, 0.1) 44%,
+      rgba(255, 255, 255, 0) 54%
+    );
+    pointer-events: none;
+  }
+  /* Sweeping specular shine on hover. */
+  .btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -85%;
+    z-index: -1;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.5),
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.6s var(--ease-desk);
+    pointer-events: none;
+  }
+  .btn:hover::before {
+    left: 135%;
+  }
+  .btn:hover {
+    transform: translateY(-1.5px);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
+  /* Ghost is a plain text button — no gloss or shine. */
+  .btn-ghost::after,
+  .btn-ghost::before {
+    display: none;
+  }
+  .btn-sm {
+    padding: 0.5rem 0.95rem;
+    font-size: 0.875rem;
+    border-radius: 0.6rem;
+  }
+
+  .btn-primary {
+    color: var(--color-paper);
+    background-image: linear-gradient(
+      180deg,
+      #3a352f 0%,
+      var(--color-ink) 52%,
+      #0c0a09 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+      0 1px 2px rgba(20, 17, 15, 0.25),
+      0 10px 24px -12px rgba(20, 17, 15, 0.6);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.09);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+      0 2px 6px rgba(20, 17, 15, 0.3),
+      0 16px 34px -12px rgba(20, 17, 15, 0.7);
+  }
+
+  .btn-signal {
+    color: #fff;
+    background-image: linear-gradient(
+      180deg,
+      #6b93ff 0%,
+      var(--color-signal) 50%,
+      #1d54e8 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+      0 1px 2px rgba(47, 107, 255, 0.35),
+      0 12px 26px -12px rgba(47, 107, 255, 0.7);
+  }
+  .btn-signal:hover {
+    filter: brightness(1.06);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.58),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+      0 2px 8px rgba(47, 107, 255, 0.45),
+      0 18px 38px -12px rgba(47, 107, 255, 0.8);
+  }
+
+  .btn-secondary {
+    color: var(--color-ink);
+    background-image: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      var(--color-paper) 100%
+    );
+    border: 1px solid var(--color-hairline);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 1px 2px rgba(20, 17, 15, 0.05),
+      0 8px 20px -12px rgba(20, 17, 15, 0.3);
+  }
+  .btn-secondary:hover {
+    border-color: color-mix(
+      in oklab,
+      var(--color-muted) 45%,
+      var(--color-hairline)
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 2px 4px rgba(20, 17, 15, 0.06),
+      0 14px 30px -12px rgba(20, 17, 15, 0.35);
+  }
+
+  .btn-ghost {
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    background-color: var(--color-mist);
+  }
+
+  /* Footer: flat, glossy buttons — solid fills, no background gradients.
+     The sheen comes purely from inset highlight/shadow box-shadows. */
+  footer .btn-signal {
+    background-image: none;
+    background-color: var(--color-signal);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.22),
+      0 1px 2px rgba(47, 107, 255, 0.4),
+      0 12px 28px -12px rgba(47, 107, 255, 0.75);
+  }
+  footer .btn-signal:hover {
+    background-color: var(--color-signal);
+    filter: brightness(1.08);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.22),
+      0 2px 8px rgba(47, 107, 255, 0.5),
+      0 18px 40px -12px rgba(47, 107, 255, 0.85);
+  }
+
+  footer .btn-secondary {
+    background-image: none;
+    background-color: var(--color-paper);
+    border-color: transparent;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -2px 4px rgba(20, 17, 15, 0.06),
+      0 1px 2px rgba(0, 0, 0, 0.18),
+      0 12px 28px -12px rgba(0, 0, 0, 0.55);
+  }
+  footer .btn-secondary:hover {
+    background-color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -2px 4px rgba(20, 17, 15, 0.06),
+      0 2px 6px rgba(0, 0, 0, 0.22),
+      0 18px 40px -12px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Glossy card surface for shortlist rows and feature panels. */
+  .surface-gloss {
+    background-image: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      var(--color-paper) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 1px 2px rgba(20, 17, 15, 0.04);
+  }
+
+  /* Auto-scrolling logo marquee. */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 7%,
+      #000 93%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 7%,
+      #000 93%,
+      transparent
+    );
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

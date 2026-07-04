@@ -1,0 +1,37 @@
+## What you'll build
+
+The working skeleton of a SaaS product: user accounts, a database-backed dashboard where each user sees their own data, and a deployed app you can put in front of real testers. You'll also learn where the prompt-driven flow ends and where handing off to code begins.
+
+<Callout title="Who this is for" tone="tip">
+You don't need to be a developer, but this guide goes further than a landing page — some comfort with the idea of a database and user accounts helps. For context on the trade-offs, see our [Lovable review](/reviews/lovable) and the [Lovable vs Bolt](/compare/lovable-vs-bolt) comparison.
+</Callout>
+
+## Step 1 — Define the core object and the dashboard
+
+Start with the one thing your product is about — projects, clients, habits, invoices — and describe it together with the dashboard in your first prompt. Ask for a signed-in dashboard that lists the user's items with create, edit and delete.
+
+Resist adding every feature at once. A tight core you can actually finish beats a sprawling app that half-works.
+
+<Figure src="/lovable-guides/step-1-image.png" caption="Describe your core object and dashboard in one clear prompt." />
+
+## Step 2 — Add authentication
+
+Ask Lovable to add user accounts so each person signs in and sees only their own data. It will use its built-in Supabase auth and database. Test the full loop: sign up, sign out, sign back in, and confirm one account can't see another's records.
+
+## Step 3 — Iterate on the data model
+
+Refine fields, validation and relationships in small prompts — add a status field, a due date, a filter. Use the visual edit mode for layout and copy so you spend generation credits on logic, not cosmetics.
+
+## Step 4 — Deploy, then hand off to code
+
+Deploy for a shareable URL and get it in front of a few real users early. When you hit something genuinely custom, sync the project to GitHub and continue in your own editor — this is the moment Lovable's "real code you own" matters most.
+
+<Callout title="Honest expectation" tone="warn">
+Lovable will get you a convincing MVP fast, but the last 10% of a real product — edge cases, unusual logic, performance — is where a developer (or your own time in the code) earns its keep. Plan for it.
+</Callout>
+
+## The result
+
+A deployable SaaS skeleton — accounts, data and a dashboard — built in hours rather than weeks, with a clear path to keep developing in code once you've validated the idea.
+
+<AffiliateLink tool="lovable">Start your MVP with Lovable</AffiliateLink>
