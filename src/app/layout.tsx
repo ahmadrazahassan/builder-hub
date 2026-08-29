@@ -15,6 +15,17 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
 };
 
+/**
+ * impact.com partner verification. Spread as a plain object rather than written
+ * as JSX attributes (or routed through metadata.other) because impact's crawler
+ * looks for `value=`, while the Metadata API and React's `<meta>` typings both
+ * assume the standard `content=`.
+ */
+const impactSiteVerification = {
+  name: "impact-site-verification",
+  value: "a8d39670-7281-400f-a89a-f5f20541795f",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -22,6 +33,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={fontClassName}>
+      <head>
+        <meta {...impactSiteVerification} />
+      </head>
       <body className="min-h-dvh bg-paper text-ink antialiased">
         <a
           href="#main"
