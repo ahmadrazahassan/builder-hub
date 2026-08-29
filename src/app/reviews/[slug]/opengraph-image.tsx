@@ -44,7 +44,7 @@ export default async function Image({
             textTransform: "uppercase",
           }}
         >
-          Builder Review Hub · Review
+          Ledger Businesses · Review
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>

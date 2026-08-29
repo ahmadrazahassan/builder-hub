@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTool, requireTool } from "@/content/tools";
+import { getTool, requireTool, toolsByRating } from "@/content/tools";
 import {
   getReviewMeta,
   reviewBodies,
@@ -106,11 +106,22 @@ export default async function ReviewPage({
       label: `${requireTool(c.a).name} vs ${requireTool(c.b).name}`,
     }));
 
+  // The strongest alternative in the same category — a genuinely useful next
+  // read, rather than pointing every review at the same product.
+  const alternative = toolsByRating.find(
+    (t) => t.slug !== slug && t.category === tool.category && t.hasReview,
+  );
+
   // Always-valid related links (new tools may not have a comparison page yet).
   const relatedLinks = [
     ...compareLinks,
-    ...(slug !== "lovable"
-      ? [{ href: "/reviews/lovable", label: "Read the Lovable review" }]
+    ...(alternative
+      ? [
+          {
+            href: `/reviews/${alternative.slug}`,
+            label: `Read the ${alternative.name} review`,
+          },
+        ]
       : []),
     { href: "/best-ai-app-builders", label: "Best AI app builders, ranked" },
   ];

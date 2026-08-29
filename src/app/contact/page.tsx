@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Ahmad Raza at Builder Review Hub — corrections, review requests, comparisons or anything else.",
+    "Get in touch with Ahmad Raza at Ledger Businesses — corrections, review requests, comparisons or anything else.",
   alternates: { canonical: "/contact" },
 };
 

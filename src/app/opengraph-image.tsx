@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Builder Review Hub — independent AI builder reviews";
+export const alt = "Ledger Businesses — independent AI builder reviews";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -45,7 +45,7 @@ export default function Image() {
               textTransform: "uppercase",
             }}
           >
-            Builder Review Hub
+            Ledger Businesses
           </div>
         </div>
 

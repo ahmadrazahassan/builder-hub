@@ -11,7 +11,7 @@ import { Reveal } from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "Guides & tutorials",
   description:
-    "Practical, step-by-step guides to building real projects with AI app builders — from a landing page to a SaaS MVP with Lovable.",
+    "Practical, step-by-step guides to building real projects with AI builders — landing pages, portfolios, SaaS MVPs and shipped features, across Lovable, Bolt, v0, Framer and Cursor.",
   alternates: { canonical: "/guides" },
 };
 

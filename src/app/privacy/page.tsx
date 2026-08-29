@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy policy",
   description:
-    "What data Builder Review Hub does and doesn't collect, how analytics and affiliate cookies work, and how to get in touch.",
+    "What data Ledger Businesses does and doesn't collect, how analytics and affiliate cookies work, and how to get in touch.",
   alternates: { canonical: "/privacy" },
 };
 

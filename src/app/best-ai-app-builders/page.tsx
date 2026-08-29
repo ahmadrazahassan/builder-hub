@@ -17,7 +17,7 @@ const YEAR = new Date().getFullYear();
 export const metadata: Metadata = {
   title: `Best AI app builders (${YEAR})`,
   description:
-    "Our ranking of the best AI app builders, based on hands-on testing — Lovable, Bolt, v0 and Base44 scored on output quality, pricing, learning curve and lock-in.",
+    "Our ranking of the best AI app builders, based on hands-on testing — Lovable, Bolt, v0, Framer, Cursor and more, scored on output quality, pricing, learning curve and lock-in.",
   alternates: { canonical: "/best-ai-app-builders" },
 };
 

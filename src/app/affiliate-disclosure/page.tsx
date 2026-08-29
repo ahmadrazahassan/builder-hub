@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Affiliate disclosure",
   description:
-    "How Builder Review Hub uses affiliate links, and our promise that they never influence our ratings or recommendations.",
+    "How Ledger Businesses uses affiliate links, and our promise that they never influence our ratings or recommendations.",
   alternates: { canonical: "/affiliate-disclosure" },
 };
 
@@ -23,7 +23,7 @@ export default function AffiliateDisclosurePage() {
       <Section size="md">
         <div className="prose-desk mx-auto max-w-3xl">
           <p>
-            Builder Review Hub is reader-supported. Some of the links on this
+            Ledger Businesses is reader-supported. Some of the links on this
             site are <strong>affiliate links</strong>. If you click one and then
             sign up for or buy a product, we may receive a commission.
           </p>

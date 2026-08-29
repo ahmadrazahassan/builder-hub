@@ -2,6 +2,7 @@ import type { Tool } from "@/content/tools";
 import { ToolLogo } from "./ToolLogo";
 import { Stars } from "./Stars";
 import { CTAButton } from "./CTAButton";
+import { AffiliateLink } from "./AffiliateLink";
 
 const CATEGORY_LABEL: Record<Tool["category"], string> = {
   "ai-app-builder": "AI app builder",
@@ -65,7 +66,16 @@ export function ShortlistCard({
         </span>
       </div>
 
-      <div className="mt-5">
+      {/* Outbound CTA first (the primary action), on-site review below it. */}
+      <div className="mt-5 flex flex-col gap-2">
+        <AffiliateLink
+          tool={tool.slug}
+          variant="button"
+          block
+          className="btn-sm"
+        >
+          Try {tool.name}
+        </AffiliateLink>
         <CTAButton
           href={`/reviews/${tool.slug}`}
           variant="secondary"

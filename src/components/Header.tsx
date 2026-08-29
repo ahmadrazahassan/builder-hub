@@ -27,7 +27,7 @@ export function Header() {
         <div className="relative flex h-14 items-center justify-between gap-3 rounded-2xl border border-hairline bg-paper/70 px-3 shadow-[0_1px_2px_rgba(20,17,15,0.04),0_12px_34px_-20px_rgba(20,17,15,0.45)] backdrop-blur-xl sm:h-16 sm:px-4">
           <Link
             href="/"
-            aria-label="Builder Review Hub — home"
+            aria-label="Ledger Businesses — home"
             className="rounded-md pl-1"
           >
             <Logo />
@@ -56,8 +56,11 @@ export function Header() {
           </nav>
 
           <div className="hidden md:block">
-            <Link href="/reviews/lovable" className="btn btn-primary btn-sm">
-              Lovable review
+            <Link
+              href="/best-ai-app-builders"
+              className="btn btn-primary btn-sm"
+            >
+              See the rankings
             </Link>
           </div>
 
@@ -106,11 +109,11 @@ export function Header() {
                 </Link>
               ))}
               <Link
-                href="/reviews/lovable"
+                href="/best-ai-app-builders"
                 onClick={() => setOpen(false)}
                 className="btn btn-primary mt-2 w-full"
               >
-                Read the Lovable review
+                See the rankings
               </Link>
             </div>
           </nav>

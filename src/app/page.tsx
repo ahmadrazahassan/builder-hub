@@ -11,9 +11,31 @@ import { ShortlistCard } from "@/components/ShortlistCard";
 import { CompareCard } from "@/components/CompareCard";
 import { ToolLogo } from "@/components/ToolLogo";
 import { Stars } from "@/components/Stars";
-import { CheckIcon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
+
+/**
+ * One winner per category rather than a single sitewide favourite — the field
+ * genuinely splits by what you're building, and a review site that funnels
+ * every CTA into one product isn't a review site.
+ */
+const categoryPicks = [
+  {
+    slug: "lovable",
+    eyebrow: "Best AI app builder",
+    why: "The most cohesive prompt-to-app experience for a full-stack web app — provided you're happy on its React and Supabase stack.",
+  },
+  {
+    slug: "framer",
+    eyebrow: "Best AI website builder",
+    why: "Designer-grade marketing sites from a prompt, with genuine pixel control once the AI has done the first pass.",
+  },
+  {
+    slug: "cursor",
+    eyebrow: "Best for developers",
+    why: "The AI editor most working developers actually live in — agentic edits across a real codebase, with you still holding the wheel.",
+  },
+];
 
 const comparisons = [
   {
@@ -31,11 +53,11 @@ const comparisons = [
       "The two leading AI code editors, head to head — agent, autocomplete, pricing and feel.",
   },
   {
-    a: "lovable",
-    b: "cursor",
-    href: "/compare/lovable-vs-cursor",
+    a: "framer",
+    b: "webflow",
+    href: "/compare/framer-vs-webflow",
     blurb:
-      "No-code app builder versus AI code editor — two philosophies, and why they're better together.",
+      "Two routes to a marketing site without code — prompt-and-polish against deep visual control.",
   },
 ];
 
@@ -59,8 +81,6 @@ const method = [
 ];
 
 export default function Home() {
-  const lovable = requireTool("lovable");
-
   return (
     <>
       <JsonLd data={websiteJsonLd()} />
@@ -80,19 +100,19 @@ export default function Home() {
             </h1>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
               We test the tools that turn prompts into real apps — from Lovable
-              and Bolt to Cursor and Windsurf — score them ourselves, and tell
-              you exactly where each one fits.
+              and Bolt to Framer, Cursor and Windsurf — score them ourselves,
+              and tell you exactly where each one fits.
             </p>
           </Reveal>
           <Reveal delay={0.15}>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <CTAButton href="/reviews/lovable">
-                Read the Lovable review
-              </CTAButton>
-              <CTAButton href="/best-ai-app-builders" variant="secondary">
+              <CTAButton href="/best-ai-app-builders">
                 See the rankings
+              </CTAButton>
+              <CTAButton href="/reviews" variant="secondary">
+                Browse all reviews
               </CTAButton>
             </div>
           </Reveal>
@@ -114,68 +134,76 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Editor's top pick */}
-      <Section size="md">
+      {/* Editor's picks — a winner per category, not one tool everywhere */}
+      <Section size="lg">
         <Reveal>
-          <div className="overflow-hidden rounded-[1.75rem] border border-hairline bg-paper">
-            <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.05fr_0.95fr] lg:p-10">
-              <div>
-                <Pill dot>Editor&rsquo;s #1 pick</Pill>
-                <div className="mt-5 flex items-center gap-4">
-                  <ToolLogo tool={lovable} size={68} alt="" />
-                  <div>
-                    <h2 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-                      {lovable.name}
-                    </h2>
-                    <div className="mt-1 flex items-center gap-2">
-                      <Stars rating={lovable.rating} />
-                      <span className="font-mono text-sm font-medium tabular-nums text-ink">
-                        {lovable.rating.toFixed(1)} / 5
-                      </span>
+          <SectionHeader
+            eyebrow="Editor's picks"
+            title="The best tool for each kind of build"
+            description="There isn't one winner — it depends what you're making. Here's what we'd reach for in each category, and the honest reason why."
+          />
+        </Reveal>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {categoryPicks.map((pick, i) => {
+            const tool = requireTool(pick.slug);
+            return (
+              <Reveal key={pick.slug} delay={i * 0.06}>
+                <article className="flex h-full flex-col rounded-3xl border border-hairline bg-paper p-6 transition duration-300 ease-desk hover:-translate-y-1 hover:border-muted/30 hover:shadow-xl sm:p-7">
+                  <p className="font-mono text-[0.68rem] uppercase tracking-wider text-signal">
+                    {pick.eyebrow}
+                  </p>
+                  <div className="mt-5 flex items-center gap-3.5">
+                    <ToolLogo tool={tool} size={52} alt="" />
+                    <div>
+                      <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
+                        {tool.name}
+                      </h3>
+                      <div className="mt-1 flex items-center gap-2">
+                        <Stars rating={tool.rating} />
+                        <span className="font-mono text-sm font-medium tabular-nums text-ink">
+                          {tool.rating.toFixed(1)}
+                          <span className="text-muted"> / 5</span>
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <p className="mt-5 text-lg leading-relaxed text-ink">
-                  {lovable.verdict}
-                </p>
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <AffiliateLink tool="lovable" variant="button">
-                    Try Lovable free
-                  </AffiliateLink>
-                  <CTAButton href="/reviews/lovable" variant="secondary">
-                    Read the full review
-                  </CTAButton>
-                </div>
-                <p className="mt-4 text-xs text-muted">
-                  Affiliate link — we may earn a commission at no cost to you.{" "}
-                  <Link
-                    href="/affiliate-disclosure"
-                    className="underline decoration-1 underline-offset-2 hover:text-ink"
-                  >
-                    Disclosure
-                  </Link>
-                  .
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-hairline bg-mist p-6 sm:p-7">
-                <p className="font-mono text-[0.68rem] uppercase tracking-wider text-muted">
-                  Why it&rsquo;s our #1
-                </p>
-                <ul className="mt-4 space-y-3">
-                  {lovable.pros.slice(0, 3).map((p) => (
-                    <li
-                      key={p}
-                      className="flex gap-3 text-[0.95rem] leading-relaxed text-ink"
+                  <p className="mt-5 grow text-[0.95rem] leading-relaxed text-muted">
+                    {pick.why}
+                  </p>
+                  <div className="mt-6 flex flex-col gap-2">
+                    <AffiliateLink
+                      tool={tool.slug}
+                      variant="button"
+                      block
+                      className="btn-sm"
                     >
-                      <CheckIcon className="mt-0.5 size-4 shrink-0 text-signal" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
+                      Try {tool.name}
+                    </AffiliateLink>
+                    <CTAButton
+                      href={`/reviews/${tool.slug}`}
+                      variant="secondary"
+                      className="btn-sm w-full"
+                    >
+                      Read the {tool.name} review
+                    </CTAButton>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+        <Reveal>
+          <p className="mt-8 text-center text-xs text-muted">
+            Some outbound links are affiliate links — we may earn a commission
+            at no cost to you, and it never changes a rating.{" "}
+            <Link
+              href="/affiliate-disclosure"
+              className="underline decoration-1 underline-offset-2 hover:text-ink"
+            >
+              Disclosure
+            </Link>
+            .
+          </p>
         </Reveal>
       </Section>
 
@@ -257,24 +285,27 @@ export default function Home() {
                   Ready to build?
                 </p>
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-paper text-balance sm:text-4xl">
-                  Start with the tool we rate highest
+                  Find the builder that fits your project
                 </h2>
                 <p className="mt-4 max-w-xl text-lg leading-relaxed text-paper/65">
-                  Our in-depth Lovable review covers what it&rsquo;s genuinely
-                  great at, where it struggles, and whether it&rsquo;s the right
-                  call for your build.
+                  {toolsByRating.length} tools tested on real projects and
+                  scored on output, pricing, learning curve and lock-in. Start
+                  with the rankings, or go straight to a head-to-head.
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                <AffiliateLink tool="lovable" variant="button" block>
-                  Try Lovable free
-                </AffiliateLink>
+                <Link
+                  href="/best-ai-app-builders"
+                  className="btn btn-signal w-full"
+                >
+                  See the rankings
+                </Link>
                 <CTAButton
-                  href="/reviews/lovable"
+                  href="/compare"
                   variant="secondary"
                   className="w-full"
                 >
-                  Read the review
+                  Compare two tools
                 </CTAButton>
               </div>
             </div>

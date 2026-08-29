@@ -5,8 +5,9 @@
  * hands-on testing), not an aggregate of user reviews — there are no invented
  * "1,200 people rated this" numbers anywhere on this site. Pricing is summarised
  * and dated; always verify current pricing on the vendor's site (reviews carry a
- * dated caveat). Affiliate/tracking links are never stored here — they come from
- * env vars and are resolved at render time (see src/lib/affiliates.ts).
+ * dated caveat). `url` is always the tool's real marketing site — affiliate and
+ * tracking links are resolved separately at render time (see
+ * src/lib/affiliates.ts) so schema.org output keeps pointing at the vendor.
  */
 
 export type ToolCategory = "ai-app-builder" | "ai-web-builder" | "ai-coding";

@@ -31,8 +31,11 @@ export function Logo({
           onDark ? "text-paper" : "text-ink",
         )}
       >
-        Builder Review
-        <span className={onDark ? "text-paper/55" : "text-muted"}> Hub</span>
+        Ledger
+        <span className={onDark ? "text-paper/55" : "text-muted"}>
+          {" "}
+          Businesses
+        </span>
       </span>
     </span>
   );

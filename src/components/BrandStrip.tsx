@@ -3,7 +3,7 @@ import { reviewedTools } from "@/content/tools";
 import { ToolLogo } from "./ToolLogo";
 import { cn } from "@/lib/cn";
 
-/** Centered row of reviewed builders (Lovable first), each linking to its review. */
+/** Centered row of reviewed builders, each linking to its review. */
 export function BrandStrip({ className }: { className?: string }) {
   return (
     <ul

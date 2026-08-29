@@ -43,7 +43,7 @@ export default async function Image({
             textTransform: "uppercase",
           }}
         >
-          Builder Review Hub · Comparison
+          Ledger Businesses · Comparison
         </div>
 
         <div

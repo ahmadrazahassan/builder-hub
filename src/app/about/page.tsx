@@ -11,7 +11,7 @@ import { allGuides } from "@/content/guides/_registry";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Builder Review Hub makes choosing an AI builder simple — independent, hands-on reviews and comparisons, with a transparent scoring method. Founded by Ahmad Raza.",
+    "Ledger Businesses makes choosing an AI builder simple — independent, hands-on reviews and comparisons, with a transparent scoring method. Founded by Ahmad Raza.",
   alternates: { canonical: "/about" },
 };
 
@@ -133,7 +133,7 @@ export default function AboutPage() {
                 Founder
               </p>
               <p className="mt-4 leading-relaxed text-muted">
-                I started Builder Review Hub after watching friends and founders
+                I started Ledger Businesses after watching friends and founders
                 lose days trying to pick a tool. I put each builder through a
                 real project — the way you&rsquo;d actually use it — and write up
                 what really happens: the good, the frustrating, and who each one

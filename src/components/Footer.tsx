@@ -10,8 +10,8 @@ const topReviews = toolsByRating.slice(0, 6).map((tool) => ({
 
 const compareLinks = [
   { href: "/compare/lovable-vs-bolt", label: "Lovable vs Bolt" },
-  { href: "/compare/lovable-vs-cursor", label: "Lovable vs Cursor" },
   { href: "/compare/cursor-vs-windsurf", label: "Cursor vs Windsurf" },
+  { href: "/compare/framer-vs-webflow", label: "Framer vs Webflow" },
   { href: "/compare", label: "All comparisons →" },
 ];
 
@@ -94,7 +94,7 @@ export function Footer() {
         <div className="mt-16 border-t border-paper/10 pt-8">
           <Disclosure variant="line" className="max-w-3xl text-paper/60" />
           <div className="mt-6 flex flex-col gap-2 text-[0.8rem] text-paper/40 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {year} Builder Review Hub</p>
+            <p>© {year} Ledger Businesses</p>
             <p className="font-mono uppercase tracking-wider">
               Built for honest comparisons
             </p>

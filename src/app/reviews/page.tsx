@@ -10,7 +10,7 @@ import { itemListJsonLd } from "@/lib/jsonld";
 export const metadata: Metadata = {
   title: "AI builder reviews",
   description:
-    "Hands-on, independent reviews of the leading AI app and web builders — Lovable, Bolt, v0 and Base44. Editorial ratings, pricing, pros and cons.",
+    "Hands-on, independent reviews of the leading AI app and web builders — Lovable, Bolt, v0, Framer, Cursor, Replit and more. Editorial ratings, pricing, pros and cons.",
   alternates: { canonical: "/reviews" },
 };
 
